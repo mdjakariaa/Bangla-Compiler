@@ -1,0 +1,87 @@
+; অঙ্কুর (Ankur) Bangla Programming Language - Complete BNF
+; Source extension: .bn
+; Encoding: UTF-8
+
+<program> ::= <statement-list>
+
+<statement-list> ::= <statement> <statement-list>
+                   | ε
+
+<statement> ::= <declaration>
+              | <assignment>
+              | <print-statement>
+              | <if-statement>
+              | <while-statement>
+              | <block>
+
+<declaration> ::= <type> <identifier> ";"
+                | <type> <identifier> "=" <expression> ";"
+
+<type> ::= "সংখ্যা"
+         | "সত্যমিথ্যা"
+
+<assignment> ::= <identifier> "=" <expression> ";"
+
+<print-statement> ::= "দেখাও" <expression> ";"
+
+<if-statement> ::= "যদি" "(" <expression> ")" <block>
+                 | "যদি" "(" <expression> ")" <block> "নাহলে" <block>
+
+<while-statement> ::= "যতক্ষণ" "(" <expression> ")" <block>
+
+<block> ::= "{" <statement-list> "}"
+
+<expression> ::= <equality>
+
+<equality> ::= <comparison> <equality-tail>
+
+<equality-tail> ::= "==" <comparison> <equality-tail>
+                  | "!=" <comparison> <equality-tail>
+                  | ε
+
+<comparison> ::= <term> <comparison-tail>
+
+<comparison-tail> ::= "<" <term> <comparison-tail>
+                    | "<=" <term> <comparison-tail>
+                    | ">" <term> <comparison-tail>
+                    | ">=" <term> <comparison-tail>
+                    | ε
+
+<term> ::= <factor> <term-tail>
+
+<term-tail> ::= "+" <factor> <term-tail>
+              | "-" <factor> <term-tail>
+              | ε
+
+<factor> ::= <unary> <factor-tail>
+
+<factor-tail> ::= "*" <unary> <factor-tail>
+                | "/" <unary> <factor-tail>
+                | ε
+
+<unary> ::= "-" <unary>
+          | <primary>
+
+<primary> ::= <integer>
+            | "সত্য"
+            | "মিথ্যা"
+            | <identifier>
+            | "(" <expression> ")"
+
+; Lexical conventions implemented by the lexer
+; -------------------------------------------------------------
+; <integer> is one or more ASCII decimal digits 0-9 and must fit
+; in a signed 32-bit Java integer.
+;
+; <identifier> begins with a Unicode letter or underscore. Later
+; characters may be Unicode letters, digits, underscore, or Unicode
+; combining marks. Reserved Bangla keywords cannot be identifiers.
+;
+; Line comments begin with // and continue to the end of that line.
+;
+; Horizontal whitespace is ignored. NEWLINE is preserved as a lexer
+; token so the parser can recover from syntax errors at end-of-line.
+; Newlines are accepted between statements and around block boundaries.
+;
+; Simple statements end in semicolons. IF, WHILE, and block statements
+; do not require a trailing semicolon.
