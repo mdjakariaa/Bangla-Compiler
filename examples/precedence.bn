@@ -1,0 +1,4 @@
+// Multiplication binds more tightly than addition.
+দেখাও 2 + 3 * 4;
+// Parentheses override normal precedence.
+দেখাও (2 + 3) * 4;
