@@ -1,0 +1,12 @@
+// Each bad line is separated by a newline so recovery can continue.
+সংখ্যা ক = 10
+দেখাও ক;
+সত্যমিথ্যা ঠিক = সত্য;
+
+যদি (ক < ) {
+    দেখাও ক
+    ক = ক + ;
+}
+
+সংখ্যা ঘ = 5 @ 2;
+দেখাও ঘ;
