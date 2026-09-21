@@ -1,6 +1,8 @@
+; =============================================================
 ; অঙ্কুর (Ankur) Bangla Programming Language - Complete BNF
 ; Source extension: .bn
 ; Encoding: UTF-8
+; =============================================================
 
 <program> ::= <statement-list>
 
@@ -68,6 +70,7 @@
             | <identifier>
             | "(" <expression> ")"
 
+; -------------------------------------------------------------
 ; Lexical conventions implemented by the lexer
 ; -------------------------------------------------------------
 ; <integer> is one or more ASCII decimal digits 0-9 and must fit
